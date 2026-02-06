@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day 🌹</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}
+
+body{
+  min-height:100vh;
+  background: linear-gradient(rgba(249, 234, 237, 0.5), rgba(255,214,217,0.5)),
+              url('rose.jpeg') no-repeat center center/cover;
+  overflow-x:hidden;
+  padding:20px;
+  position:relative;
+}
+
+/* Falling petals animation */
+.petal{
+  position:fixed;
+  width:15px;
+  height:15px;
+  background:url('https://i.imgur.com/06J6v1u.png') no-repeat center center/cover;
+  pointer-events:none;
+  z-index:1;
+  opacity:0.8;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-50px) rotate(0deg); opacity:1;}
+  100%{transform:translateY(100vh) rotate(360deg); opacity:0;}
+}
+
+/* Floating roses in background */
+.floating-rose{
+  position:fixed;
+  width:50px;
+  height:50px;
+  /* background:url('rose.jpeg') no-repeat center center/cover; */
+  pointer-events:none;
+  z-index:0;
+  opacity:0.6;
+  animation:floatRose linear infinite;
+}
+
+@keyframes floatRose{
+  0%{transform:translateY(110vh) scale(0.5) rotate(0deg); opacity:0;}
+  20%{opacity:0.6;}
+  50%{transform:translateY(50vh) scale(1) rotate(180deg);}
+  80%{opacity:0.6;}
+  100%{transform:translateY(-100px) scale(0.3) rotate(360deg); opacity:0;}
+}
+
+.container{
+  max-width:900px;
+  margin:auto;
+  text-align:center;
+  animation:fadeIn 1.2s ease;
+  position:relative;
+  z-index:2;
+}
+
+h1{
+  margin:25px 0;
+  font-size:clamp(28px,5vw,42px);
+  color:#ff2e78;
+  text-shadow:1px 1px 8px #ffb6c1;
+}
+
+.buttons{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+  margin-top:20px;
+}
+
+button{
+  flex:1 1 220px;
+  padding:15px;
+  border:none;
+  border-radius:12px;
+  background:#ff4d88;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{transform:translateY(-5px);box-shadow:0 8px 18px rgba(0,0,0,.2);}
+
+.message{
+  margin-top:30px;
+  display:none;
+  background:#fff;
+  padding:30px;
+  border-radius:15px;
+  text-align:left;
+  line-height:1.8;
+  font-size:17px;
+  animation:popUp .6s ease forwards;
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.love-letter{
+  margin-top:50px;
+  background:#fff;
+  padding:35px;
+  border-radius:18px;
+  text-align:left;
+  line-height:1.9;
+  font-size:17px;
+  box-shadow:0 12px 30px rgba(0,0,0,.15);
+}
+
+.love-letter h2{
+  text-align:center;
+  color:#ff2e78;
+  margin-bottom:15px;
+}
+
+/* Emoji animation */
+.emoji{
+  position:fixed;
+  font-size:24px;
+  animation:floatUp 1.8s ease forwards;
+  pointer-events:none;
+  z-index:3;
+}
+
+@keyframes floatUp{
+  0%{opacity:1;transform:translateY(0) scale(1);}
+  100%{opacity:0;transform:translateY(-120px) scale(1.8);}
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes popUp{
+  from{opacity:0; transform:scale(.95);}
+  to{opacity:1; transform:scale(1);}
+}
+
+@media(max-width:600px){
+  button{font-size:14px;padding:12px;}
+  .message,.love-letter{font-size:15px;padding:20px;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Happy Rose Day! 🌹</h1>
+
+  <div class="buttons">
+    <button onclick="showMsg(event,'m1')">For My Love ❤️</button>
+    <button onclick="showMsg(event,'m2')">When You Smile 😊</button>
+    <button onclick="showMsg(event,'m3')">When You’re Happy 🥰</button>
+  </div>
+
+  <div id="m1" class="message">Roses are red, violets are blue, sending all my love and hugs to you! 🌹💖</div>
+  <div id="m2" class="message">Your smile is the sweetest gift, like a rose blooming in my heart. 🌸💌</div>
+  <div id="m3" class="message">May your day be as beautiful and fragrant as a garden full of roses. 🫶🌹</div>
+
+  <div class="love-letter">
+    <h2>My Rose Day Message 💖</h2>
+    <p>
+      This Rose Day, I just want you to know how much you mean to me. 
+      Every moment with you is like a blooming rose, fragrant and beautiful. 🌹
+    </p>
+    <p>
+      You fill my heart with love, laughter, and endless joy. I cherish you today and always.
+    </p>
+    <p>
+      So here’s to us, our love, and every Rose Day we’ll celebrate together. 💌💖
+    </p>
+  </div>
+
+</div>
+
+<script>
+function showMsg(e,id){
+  document.querySelectorAll('.message').forEach(el=>el.style.display='none');
+  document.getElementById(id).style.display='block';
+  createEmojis(e);
+}
+
+function createEmojis(e){
+  const emojis=["🌹","💖","💌","🌸","✨"];
+  for(let i=0;i<10;i++){
+    const span=document.createElement("span");
+    span.className="emoji";
+    span.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+    span.style.left=(e.clientX + (Math.random()*40-20))+"px";
+    span.style.top=(e.clientY)+"px";
+    document.body.appendChild(span);
+    setTimeout(()=>span.remove(),2000);
+  }
+}
+
+// Falling petals
+function createPetal(){
+  const petal = document.createElement("div");
+  petal.className = "petal";
+  petal.style.left = Math.random() * window.innerWidth + "px";
+  petal.style.animationDuration = (3 + Math.random()*2) + "s";
+  petal.style.width = petal.style.height = (10 + Math.random()*15) + "px";
+  document.body.appendChild(petal);
+  setTimeout(()=>petal.remove(), 5000);
+}
+setInterval(createPetal, 300);
+
+// Floating roses
+function createFloatingRose(){
+  const rose = document.createElement("div");
+  rose.className = "floating-rose";
+  rose.style.left = Math.random()*window.innerWidth + "px";
+  rose.style.animationDuration = (8 + Math.random()*4) + "s";
+  rose.style.width = rose.style.height = (30 + Math.random()*40) + "px";
+  document.body.appendChild(rose);
+  setTimeout(()=>rose.remove(), 12000);
+}
+setInterval(createFloatingRose, 1000);
+</script>
+
+</body>
+</html>
